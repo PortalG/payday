@@ -1,5 +1,4 @@
 use std::fmt::Display;
-
 use payday::{alloc::{IntoBoxed, ToBoxed}, boxed};
 
 fn main() {

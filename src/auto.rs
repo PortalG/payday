@@ -1,4 +1,4 @@
-/// Macro that implements a fully defined trait for every type that implements
+/// Macro for implementing a fully defined trait for every type that implements
 /// the matching generic.
 /// 
 /// # Example
@@ -49,7 +49,7 @@ macro_rules! match_impl {
     };
 }
 
-/// Macro for implementing a marker trait to multiple types.
+/// Macro for implementing a marker trait for multiple types.
 /// 
 /// # Example
 /// 
@@ -77,6 +77,8 @@ macro_rules! impl_marker {
 
 /// Macro for linking a list of module files to the current module.
 /// 
+/// Helpful for keeping a nice and clean list of submodules.
+/// 
 /// # Example
 /// 
 /// ```ignore
@@ -88,7 +90,7 @@ macro_rules! impl_marker {
 ///     alloc_only,
 ///     // Visibility is alterable.
 ///     pub my_cool_mod => "This is a doc comment!",
-///     #[doc = "You can also specify doc comments normally."]
+///     #[doc = "You can also specify doc comments like this."]
 ///     stuff
 /// }
 /// 
@@ -104,6 +106,10 @@ macro_rules! modules {
 /// Macro for linking and exporting all defined functions, types, traits, etc.
 /// from a list of module files into the current module.
 /// 
+/// For example, if one of the module files listed had a public struct called
+/// `MyData`, `MyData` would be able to be found in the current module instead
+/// of the listed module.
+/// 
 /// # Example
 /// 
 /// ```ignore
@@ -115,9 +121,10 @@ macro_rules! modules {
 ///     alloc_only,
 ///     // Visibility is alterable.
 ///     pub my_cool_mod => "This is a doc comment!",
-///     #[doc = "You can also specify doc comments normally."]
+///     #[doc = "You can also specify doc like this."]
 ///     stuff
 /// }
+/// 
 /// // The module files still need to be located in the current directory.
 /// ```
 #[macro_export]
@@ -214,7 +221,10 @@ macro_rules! const_assert_eq {
     }
 }
 
-/// Macro for defining lists of let declarations.
+/// Macro for defining a list of let declarations and performing value matching.
+/// 
+/// If you have `x`, `y`, and `z` as lets and you want them to all be assigned
+/// `10`, you can match each let to `10` in one line.
 /// 
 /// # Example
 /// 
@@ -336,6 +346,82 @@ macro_rules! let_all {
     $(, $($rest:tt)*)?) => {
         let $id$(: $type)? = $x;
         $crate::let_all! { $($($rest)*)? }
+    };
+}
+
+/// Macro for deprecating multiple items.
+/// 
+/// # Example
+/// ```
+/// use payday::deprecate;
+/// 
+/// deprecate! {
+///     note = "this is an optional note!";
+/// 
+///     pub fn my_function() {
+///         println!("something's fishy...")
+///     }
+/// 
+///     pub struct MyStruct(i32, u32);
+/// }
+/// ``` 
+#[macro_export]
+macro_rules! deprecate {
+    (note = $note:literal; $($item:item)*) => {
+        $(#[deprecated(note = $note)] $item)*
+    };
+    ($($item:item)*) => {
+        $(#[deprecated] $item)*
+    };
+}
+
+/// Macro for marking items as experimental.
+/// 
+/// This will attach a deprecation warning that the item is purely experimental
+/// and might be altered or flat-out removed in a future release.
+/// 
+/// # Example
+/// 
+/// ```
+/// use payday::experimental;
+/// 
+/// experimental! {
+///     pub fn my_experimental_function() {
+///         println!("be careful!")
+///     }
+/// }
+/// ```
+#[macro_export]
+macro_rules! experimental {
+    ($($item:item)*) => {
+        $(#[deprecated(note = "this item is marked as experimental; \
+        heavy altercation or flat-out removal of this item may occur in a \
+        future release.")]
+        $item)*
+    };
+}
+
+/// Macro for marking items as unstable.
+/// 
+/// This will attach a deprecation warning that the item is unstable and should
+/// be used cautiously in production.
+/// 
+/// # Example
+/// 
+/// ```
+/// use payday::experimental;
+/// 
+/// unstable! {
+///     pub fn my_unstable_function() {
+///         println!("i might even be unsafe...")
+///     }
+/// }
+/// ```
+#[macro_export]
+macro_rules! unstable {
+    ($($item:item)*) => {
+        $(#[deprecated(note = "this item is marked as unstable; \
+        use cautiously in production.")] $item)*
     };
 }
 

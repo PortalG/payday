@@ -1,14 +1,14 @@
 # Payday
 
-**Payday ([`payday`](https://crates.io/crates/payday))** is a feature expansion
-crate for **The Rust Standard Library (`std`)** to help developers get paid.
+**Payday ([`payday`](https://crates.io/crates/payday))** is a developer
+productivity expansion crate for **The Rust Standard Library (`std`)** to help developers get paid.
 
 `std` follows a very maintainable philosophy: **only bring fourth new features
 as long as there is no way to do it currently, and there is enough demand to
 have it be standardized.** This philoshopy is the pillar towards what makes
 Rust so efficient in design. Maintainers don't have to worry about cleaning up
-messes that might break backward-compatibility with crates, making the process
-of feature-polluting luxurious in nightly, but controlled in stable.
+messes that might break backward-compatibility with crates, allowing for 
+luxurious feature-polluting in nightly with enough control in stable.
 
 However, your traditional developer doesn't like to go on Stack Overflow nor
 read the docs every time they need to find a solution, **they want the language
