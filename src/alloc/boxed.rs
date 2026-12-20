@@ -68,7 +68,7 @@ pub trait ToBoxed: Clone {
 
 match_impl!(ToBoxed => Clone);
 
-/// Macro for easier boxing and box-casting of values.
+/// Macro for easy boxing and box-casting of values.
 /// 
 /// # Example
 /// 

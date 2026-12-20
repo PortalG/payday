@@ -83,6 +83,17 @@ impl<T: DataRace> RaceCell<T> {
     pub fn get(&self) -> T {
         self.read()
     }
+
+    /// Sets a new value to the cell, overwriting the current inner value.
+    ///
+    /// While not fatal, try to write only when you know there isn't another
+    /// write being performed at the same exact time as it can lead to
+    /// corruption.
+    /// 
+    /// Same as [`RaceCell::write`].
+    pub fn set(&self, val: T) {
+        self.write(val);
+    }
 }
 
 impl<T: DataRace> AsRef<T> for RaceCell<T> {

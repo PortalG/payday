@@ -1,5 +1,8 @@
+#![allow(unused)]
 use crate::module_exports;
 
 module_exports! {
-    boxed
+    array,
+    boxed,
+    string
 }

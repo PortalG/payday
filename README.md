@@ -1,7 +1,8 @@
 # Payday
 
 **Payday ([`payday`](https://crates.io/crates/payday))** is a developer
-productivity expansion crate for **The Rust Standard Library (`std`)** to help developers get paid.
+productivity expansion crate for **The Rust Standard Library (`std`)** to help
+developers get paid.
 
 `std` follows a very maintainable philosophy: **only bring fourth new features
 as long as there is no way to do it currently, and there is enough demand to
@@ -19,6 +20,14 @@ That's what `payday` is for. Happy coding.
 
 **This crate is NOT production ready in the slightest, and is very work in
 progress.**
+
+# AI Usage
+
+[![Vibe score](https://isvibecoded.com/api/badge?repo=PortalG/payday)](https://isvibecoded.com/PortalG/payday)
+
+See how low this score is? **We are trying to keep it that way!**
+
+Don't commit slop.
 
 # License
 
