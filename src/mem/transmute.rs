@@ -1,4 +1,4 @@
-#![allow(deprecated, unused_attributes, clippy::missing_safety_doc)]
+#![allow(deprecated)]
 use crate::{_core::{clone::Clone, mem}, match_impl, unstable};
 
 unstable! {
@@ -8,6 +8,7 @@ unstable! {
     pub trait Transmute: Clone {
         /// Reinterprets data as another type.
         /// 
+        /// # Safety
         /// TODO
         unsafe fn transmute<T>(self) -> T {
             unsafe { mem::transmute_copy(&self) }
@@ -15,11 +16,12 @@ unstable! {
 
         /// Reinterprets and clones data as another type.
         /// 
+        /// # Safety
         /// TODO
-        unsafe fn clone_and_transmute<T>(&self) -> T {
+        unsafe fn transmute_clone<T>(&self) -> T {
             unsafe { mem::transmute_copy(&self) }
         }
     }
-
-    match_impl!(Transmute => Clone);
 }
+
+match_impl!(Transmute => Clone);

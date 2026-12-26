@@ -10,7 +10,7 @@ pub extern crate alloc as _alloc;
 #[doc(hidden)]
 pub extern crate core as _core;
 
-/// Automation macros.
+// Automation macros.
 mod auto;
 
 modules! {

@@ -1,4 +1,4 @@
-#![allow(deprecated, unused_attributes)]
+#![allow(deprecated)]
 use crate::{
     _core::{cell::UnsafeCell, convert::AsRef, ops::Deref},
     impl_marker, unstable
@@ -16,9 +16,11 @@ unstable! {
     /// it won't be optimized in a way where the compiler takes assumptions that
     /// leaves the program dangerous at runtime.
     pub unsafe trait DataRace {}
+}
 
-    impl_marker![i8, i16, i32, i64, i128, u8, u16, u32, u64, u128; unsafe DataRace];
+impl_marker![i8, i16, i32, i64, i128, u8, u16, u32, u64, u128; unsafe DataRace];
 
+unstable! {
     /// Cell type for nonfatal data-races.
     /// 
     /// **THIS TYPE BREAKS RUST'S CONTRACT ON UNDEFINED BEHAVIOR. USE ONLY AS

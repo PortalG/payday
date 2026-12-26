@@ -1,4 +1,4 @@
-#![allow(deprecated, unused_attributes)]
+#![allow(deprecated)]
 use crate::{
     _core::{clone::Clone, convert::Into, marker::Sized},
     experimental, match_impl
@@ -17,9 +17,11 @@ experimental! {
             self.into()
         }
     }
+}
 
-    match_impl!(CastInto => Sized);
+match_impl!(CastInto => Sized);
 
+experimental! {
     /// Trait for performing type conversions with function generics.
     /// 
     /// TODO

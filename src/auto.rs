@@ -107,8 +107,7 @@ macro_rules! modules {
 /// from a list of module files into the current module.
 /// 
 /// For example, if one of the module files listed had a public struct called
-/// `MyData`, `MyData` would be able to be found in the current module instead
-/// of the listed module.
+/// `MyData`, `MyData` would be exposed to the current module as well.
 /// 
 /// # Example
 /// 
@@ -423,6 +422,50 @@ macro_rules! unstable {
         $(#[deprecated(note = "this item is marked as unstable; \
         use cautiously in production.")] $item)*
     };
+}
+
+/// Macro for marking items as stable.
+/// 
+/// Functionally, this macro does nothing and is only used to indicate
+/// stability in production.
+/// 
+/// # Example
+/// 
+/// ```
+/// use payday::stable;
+/// 
+/// stable! {
+///     pub fn my_stable_function() {
+///         println!("completely stable and ready to use!")
+///     }
+/// }
+/// ```
+#[macro_export]
+macro_rules! stable {
+    ($($item:item)*) => {
+        $($item)*
+    };
+}
+
+/// Macro for indicating when an external docfile is being linked.
+/// 
+/// This macro is the exact same as `include_str!`, just a little easier to
+/// read and digest.
+/// 
+/// # Example
+/// 
+/// ```ignore
+/// use payday::docfile;
+/// 
+/// #[doc = docfile!("my_doc.md")] // Defaults to "doc.md" if none is specified.
+/// pub fn my_documented_fn() {
+///     println!("this function is well documented!")
+/// }
+/// ```
+#[macro_export]
+macro_rules! docfile {
+    () => ($crate::_core::include_str!("doc.md"));
+    ($path:literal) => ($crate::_core::include_str!($path));
 }
 
 tests! {

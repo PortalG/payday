@@ -1,4 +1,4 @@
-#![allow(deprecated, unused_attributes)]
+#![allow(deprecated)]
 use crate::{_core::{hint, marker::Sized}, experimental, match_impl};
 
 experimental! {
@@ -16,6 +16,6 @@ experimental! {
             hint::black_box(self)
         }
     }
-    
-    match_impl!(Check => Sized);
 }
+
+match_impl!(Check => Sized);

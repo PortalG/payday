@@ -1,4 +1,4 @@
-#![allow(deprecated, unused_attributes)]
+#![allow(deprecated)]
 use crate::{
     _alloc::{alloc::{Allocator, Global}, boxed::Box, vec::Vec},
     _core::{default::Default, iter::{self, Iterator}, ops::{Deref, DerefMut}},
